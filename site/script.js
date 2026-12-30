@@ -14,11 +14,17 @@
     loops.push(item);
     return item;
   };
+  const clip = $('clip');
+  new IntersectionObserver((e) => {
+    if (e.at(-1).isIntersecting) clip.dataset.seen = 1;
+    else { delete clip.dataset.seen; clip.pause(); }
+  }, { threshold: 0.3 }).observe(clip);
   let last = 0;
   const frame = (now) => {
     const dt = Math.min(now - last, 60);
     last = now;
     if (!still) for (const l of loops) if (l.seen && !l.stop) l.fn((l.t += dt), dt);
+    if (clip.dataset.seen && clip.paused === !still) still ? clip.pause() : clip.play().catch(() => { delete clip.dataset.seen; });
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
@@ -173,6 +179,25 @@
     place();
   });
   scope.addEventListener('pointerleave', () => { scopeLoop.stop = false; });
+
+  // Zoom into the chip photo: [scale, center x, center y, text]
+  const views = {
+    all: [1, 0.5, 0.5, $('die-text').textContent],
+    comb: [2.5, 0.29, 0.3, 'Nine of the 18 comb drives. Each has its own traces out to the bond pads, and the fine lines in the middle are the interleaved fingers.'],
+    beam: [2.9, 0.74, 0.78, 'Six of the ten cantilever devices. Each one holds a row of beams in stepped lengths.'],
+    mark: [3.6, 0.17, 0.55, 'Crosses like these line up one photolithography level with the next.'],
+  };
+  const zooms = document.querySelectorAll('[data-z]');
+  zooms.forEach((b) => {
+    b.onclick = () => {
+      const [k, x, y, text] = views[b.dataset.z];
+      const move = (c) => Math.min(0, Math.max(1 - k, 0.5 - k * c)) * 100; // stay inside the photo
+      $('die').style.transformOrigin = '0 0';
+      $('die').style.transform = `translate(${move(x)}%, ${move(y)}%) scale(${k})`;
+      $('die-text').textContent = text;
+      zooms.forEach((o) => o.setAttribute('aria-pressed', o === b));
+    };
+  });
 
   // Comb drive: force, and so travel, grows with voltage squared
   const volt = $('volt');
