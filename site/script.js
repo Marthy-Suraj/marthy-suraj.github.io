@@ -221,7 +221,7 @@
     const w = road.clientWidth, cw = car.clientWidth;
     const x = ((t * 0.16 + w * 0.3) % (w + cw)) - cw;
     car.style.transform = `translateX(${x.toFixed(1)}px)`;
-    wheels.forEach((g) => { g.style.transform = `rotate(${((x / (cw * 0.074)) * 57.3).toFixed(0)}deg)`; });
+    wheels.forEach((g) => { g.style.transform = `rotate(${((x / (cw * 0.063)) * 57.3).toFixed(0)}deg)`; });
   });
 
   // Toy wafer map. Dies near the edge fail more often, as on a real wafer.

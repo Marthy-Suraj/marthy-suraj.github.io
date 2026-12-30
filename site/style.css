@@ -84,6 +84,9 @@ nav a:first-child{font-weight:750;margin-right:auto;white-space:nowrap}
 .blue .layers button:hover,.blue .layers [aria-pressed=true]{background:#fff;color:var(--blue)}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(16px,2.4vw,32px)}
 .trio img,.trio video{display:block;width:100%;height:auto;aspect-ratio:1100/1020;object-fit:cover}
+.solar .two>figure img{width:100%}.solar figcaption{color:#3d3820}
+.pair2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(16px,2.4vw,32px);margin-top:clamp(32px,4vw,56px)}
+.pair2 img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .road{position:relative;height:210px;margin:clamp(20px,4vw,56px) calc(-1*max(5vw,20px)) calc(-1*clamp(52px,7vw,104px));border-bottom:46px solid var(--ink);overflow:hidden}
 .road::after{content:"";position:absolute;inset:auto 0 0 0;height:0}
 #car{position:absolute;left:0;bottom:-6px;width:min(230px,52vw);transform:translateX(38vw)}
@@ -146,7 +149,7 @@ footer .read{justify-content:space-between;margin:16px 0 0;font-size:16px;font-v
  nav{overflow-x:auto}nav .in{gap:20px}nav a{flex:none}
 }
 @media(max-width:560px){
- .blocks,.steps,.job,.trio{grid-template-columns:minmax(0,1fr)}
+ .blocks,.steps,.job,.trio,.pair2{grid-template-columns:minmax(0,1fr)}
  .me img,.me figcaption{max-width:none}
  .nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
  footer .in{grid-template-columns:minmax(0,1fr)}
@@ -155,7 +158,7 @@ footer .read{justify-content:space-between;margin:16px 0 0;font-size:16px;font-v
 }
 @supports(animation-timeline:view()){
  .progress{animation:grow linear both;animation-timeline:scroll()}
- :root:not(.still) :is(.proj header,.shot figure,.shot>div,.mat,.solar .in>figure,.blue .two>*,.trio>*){animation:rise both ease-out;animation-timeline:view();animation-range:entry 0% entry 70%}
+ :root:not(.still) :is(.proj header,.shot figure,.shot>div,.mat,.solar .two>figure,.pair2>*,.blue .two>*,.trio>*){animation:rise both ease-out;animation-timeline:view();animation-range:entry 0% entry 70%}
  .shot>div,.blue .two>figure{--from:60px}
  @keyframes rise{from{transform:translateY(var(--from,46px))}}
  @keyframes grow{to{transform:scaleX(1)}}
