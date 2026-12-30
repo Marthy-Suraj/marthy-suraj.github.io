@@ -180,23 +180,31 @@
   });
   scope.addEventListener('pointerleave', () => { scopeLoop.stop = false; });
 
-  // Zoom into the chip photo: [scale, center x, center y, text]
-  const views = {
-    all: [1, 0.5, 0.5, $('die-text').textContent],
+  // Zoom into a photo. Each view is [scale, center x, center y, text].
+  const zoomer = (img, text, views) => {
+    const buttons = img.closest('.two').querySelectorAll('[data-z]');
+    views.all = [1, 0.5, 0.5, text.textContent];
+    img.style.transformOrigin = '0 0';
+    buttons.forEach((b) => {
+      b.onclick = () => {
+        const [k, x, y, words] = views[b.dataset.z];
+        const move = (c) => Math.min(0, Math.max(1 - k, 0.5 - k * c)) * 100; // stay inside the photo
+        img.style.transform = `translate(${move(x)}%, ${move(y)}%) scale(${k})`;
+        text.textContent = words;
+        buttons.forEach((o) => o.setAttribute('aria-pressed', o === b));
+      };
+    });
+  };
+  zoomer($('die'), $('die-text'), {
     comb: [2.5, 0.29, 0.3, 'Nine of the 18 comb drives. Each has its own traces out to the bond pads, and the fine lines in the middle are the interleaved fingers.'],
     beam: [2.9, 0.74, 0.78, 'Six of the ten cantilever devices. Each one holds a row of beams in stepped lengths.'],
     mark: [3.6, 0.17, 0.55, 'Crosses like these line up one photolithography level with the next.'],
-  };
-  const zooms = document.querySelectorAll('[data-z]');
-  zooms.forEach((b) => {
-    b.onclick = () => {
-      const [k, x, y, text] = views[b.dataset.z];
-      const move = (c) => Math.min(0, Math.max(1 - k, 0.5 - k * c)) * 100; // stay inside the photo
-      $('die').style.transformOrigin = '0 0';
-      $('die').style.transform = `translate(${move(x)}%, ${move(y)}%) scale(${k})`;
-      $('die-text').textContent = text;
-      zooms.forEach((o) => o.setAttribute('aria-pressed', o === b));
-    };
+  });
+  zoomer($('pack'), $('pack-text'), {
+    bms: [2.5, 0.35, 0.86, 'Each module carries its own battery management board. Thin yellow wires link one board to the next.'],
+    relay: [2.8, 0.55, 0.3, 'The main contactor switches the pack’s high-current path on and off.'],
+    fuse: [2.8, 0.57, 0.72, 'A bolt-down fuse cuts the pack off if the current runs too high.'],
+    cells: [2.2, 0.47, 0.58, 'Each module is a block of NCR18650B lithium-ion cells held in plastic spacers.'],
   });
 
   // Comb drive: force, and so travel, grows with voltage squared
