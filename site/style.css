@@ -93,6 +93,7 @@ nav a:first-child{font-weight:750;margin-right:auto;white-space:nowrap}
 .solar .layers button{background:none;color:var(--ink)}
 .solar .layers button:hover,.solar .layers [aria-pressed=true]{background:var(--ink);color:#fff}
 .solar .trio img{aspect-ratio:16/9}
+.solar .pack+.nums{margin-top:0}.solar .basis{max-width:none;font-size:15px;margin:16px 0 clamp(40px,5vw,72px)}
 .road{position:relative;height:210px;margin:clamp(20px,4vw,56px) calc(-1*max(5vw,20px)) calc(-1*clamp(52px,7vw,104px));border-bottom:46px solid var(--ink);overflow:hidden}
 .road::after{content:"";position:absolute;inset:auto 0 0 0;height:0}
 #car{position:absolute;left:0;bottom:-6px;width:min(230px,52vw);transform:translateX(38vw)}

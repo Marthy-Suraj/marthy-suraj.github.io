@@ -204,7 +204,7 @@
     bms: [2.5, 0.35, 0.86, 'Each module carries its own battery management board. Thin yellow wires link one board to the next.'],
     relay: [2.8, 0.55, 0.3, 'The main contactor switches the pack’s high-current path on and off.'],
     fuse: [2.8, 0.57, 0.72, 'A bolt-down fuse cuts the pack off if the current runs too high.'],
-    cells: [2.2, 0.47, 0.58, 'Each module is a block of NCR18650B lithium-ion cells held in plastic spacers.'],
+    cells: [2.2, 0.47, 0.58, 'Each module is 52 NCR18650B lithium-ion cells in parallel, held in plastic spacers.'],
   });
 
   // Comb drive: force, and so travel, grows with voltage squared
