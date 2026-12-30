@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suraj Marthy | Analog and mixed-signal IC design</title>
+<meta name="description" content="Suraj Marthy designs analog and mixed-signal circuits for RF front ends: bias, charge pumps, LDOs, switch drivers and power detectors. M.S. in Electrical Engineering, University of Pennsylvania.">
+<link rel="canonical" href="https://marthy-suraj.github.io/">
+<meta property="og:title" content="Suraj Marthy, analog and mixed-signal IC designer">
+<meta property="og:description" content="Analog circuits for RF front ends, with hands-on cleanroom experience.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marthy-suraj.github.io/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main"><div class="in">
+<a href="#top">Suraj Marthy</a>
+<a href="#work">Work</a>
+<a href="#projects">Projects</a>
+<a href="#fabrication">Fabrication</a>
+<a href="#experience">Experience</a>
+<a href="#contact">Contact</a>
+</div></nav>
+
+<main id="main">
+<section class="band hero" id="top"><div class="in">
+<div>
+<h1>I design analog and mixed-signal ICs</h1>
+<p>I’m Suraj Marthy, a senior design engineer at Qorvo, now part of Skyworks Solutions. I work on the analog circuits inside RF switches and low-noise amplifiers, and I have fabricated devices in a cleanroom myself.</p>
+<div class="go"><a href="mailto:surajmarthy@gmail.com">Email me</a><a href="https://www.linkedin.com/in/suraj-marthy/">LinkedIn</a></div>
+</div>
+<figure><img src="img/layout.svg" width="900" height="760" alt="Illustration of an interdigitated transistor pair layout with red gates, blue metal and a green guard ring"></figure>
+</div></section>
+
+<section class="band" id="work"><div class="in">
+<div class="lead"><h2>What I design at work</h2>
+<p>I own analog blocks for RF front-end parts from schematic to measured silicon. I also build reference versions of common blocks so that other designs can reuse them.</p></div>
+<div class="blocks">
+<div><h3>Bias and supply</h3><ul><li>Charge pumps</li><li>Low-dropout regulators</li><li>PTAT and common-emitter bias</li><li>Analog temperature sensors</li></ul></div>
+<div><h3>Control and drive</h3><ul><li>Switch drivers</li><li>Level shifters</li><li>GPIO and serial data drivers</li><li>Pulse stretchers and boost pulse generators</li></ul></div>
+<div><h3>Verification</h3><ul><li>Process, voltage and temperature corners</li><li>Monte Carlo mismatch</li><li>Chip-level simulation</li><li>RF power detector accuracy</li></ul></div>
+<div><h3>Silicon</h3><ul><li>Floorplans and bump patterns for layout</li><li>SMA and probe test laminates</li><li>Simulation against measurement</li><li>Parasitic and mismatch analysis</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="projects" style="padding-top:0"><div class="in">
+<article class="proj" id="adc">
+<header><div><h2>6-bit pipeline ADC</h2><p class="meta">University of Pennsylvania, Mixed Signal Circuit Design and Modeling, 2023. Cadence Virtuoso.</p></div>
+<p>A six-stage converter that resolves one bit per stage. A two-stage op-amp drives the flip-around track-and-hold at its front end. The hold settles to within 0.7%, just inside half an LSB at 6 bits, which is 0.78%.</p></header>
+<figure><div class="scroll" tabindex="0" role="region" aria-label="ADC block diagram"><svg viewBox="0 0 1150 424" role="img" aria-labelledby="adc-t" font-family="Archivo,Arial,sans-serif"><title id="adc-t">Block diagram: six pipeline stages feed shift registers that output 6 bits. Each stage tracks and holds the input, digitizes one bit, subtracts it through a sub-DAC and amplifies the residue.</title><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#17150f"/></marker></defs><text x="6" y="64" fill="#17150f" font-size="16" text-anchor="start" font-weight="560">Input</text><path d="M52 58H88" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><rect x="94" y="28" width="120" height="60" fill="#1f3fd1"/><text x="154" y="64" fill="#fff" font-size="18" text-anchor="middle" font-weight="560">Stage 1</text><path d="M214 58H254" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><path d="M154 88V118" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><rect x="260" y="28" width="120" height="60" fill="#f7c62f"/><text x="320" y="64" fill="#17150f" font-size="18" text-anchor="middle" font-weight="560">Stage 2</text><path d="M380 58H420" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><path d="M320 88V118" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><rect x="426" y="28" width="120" height="60" fill="#1f3fd1"/><text x="486" y="64" fill="#fff" font-size="18" text-anchor="middle" font-weight="560">Stage 3</text><path d="M546 58H586" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><path d="M486 88V118" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><rect x="592" y="28" width="120" height="60" fill="#1f3fd1"/><text x="652" y="64" fill="#fff" font-size="18" text-anchor="middle" font-weight="560">Stage 4</text><path d="M712 58H752" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><path d="M652 88V118" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><rect x="758" y="28" width="120" height="60" fill="#1f3fd1"/><text x="818" y="64" fill="#fff" font-size="18" text-anchor="middle" font-weight="560">Stage 5</text><path d="M878 58H918" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><path d="M818 88V118" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><rect x="924" y="28" width="120" height="60" fill="#1f3fd1"/><text x="984" y="64" fill="#fff" font-size="18" text-anchor="middle" font-weight="560">Stage 6</text><path d="M984 88V118" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><rect x="94" y="124" width="950" height="40" fill="#2c8c62"/><text x="569" y="150" fill="#fff" font-size="16" text-anchor="middle" font-weight="560">Shift registers (D flip-flops) align the bits in time</text><path d="M1044 144H1084" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><text x="1092" y="150" fill="#17150f" font-size="16" text-anchor="start" font-weight="560">6 bits</text><rect x="94" y="206" width="950" height="214" fill="#fdf3cf"/><text x="114" y="236" fill="#17150f" font-size="18" text-anchor="start" font-weight="680">Inside one stage</text><rect x="210" y="262" width="130" height="56" fill="#17150f"/><text x="275" y="296" fill="#fff" font-size="16" text-anchor="middle" font-weight="560">Track and hold</text><path d="M130 290H204" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><text x="114" y="276" fill="#17150f" font-size="16" text-anchor="start" font-weight="560">Residue in</text><path d="M340 290H640" stroke="#17150f" stroke-width="2" fill="none"/><path d="M640 290H650" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><circle cx="674" cy="290" r="20" fill="#fff" stroke="#17150f" stroke-width="2"/><text x="674" y="297" fill="#17150f" font-size="24" text-anchor="middle" font-weight="560">−</text><path d="M694 290H764" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><rect x="770" y="262" width="90" height="56" fill="#17150f"/><text x="815" y="296" fill="#fff" font-size="16" text-anchor="middle" font-weight="560">Gain</text><path d="M860 290H930" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><text x="936" y="296" fill="#17150f" font-size="15" text-anchor="start" font-weight="560">To next stage</text><path d="M400 290V344" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><rect x="345" y="350" width="110" height="46" fill="#c92f23"/><text x="400" y="379" fill="#fff" font-size="16" text-anchor="middle" font-weight="560">Sub-ADC</text><path d="M455 373H529" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><rect x="535" y="350" width="110" height="46" fill="#c92f23"/><text x="590" y="379" fill="#fff" font-size="16" text-anchor="middle" font-weight="560">Sub-DAC</text><path d="M645 373H674V316" fill="none" stroke="#17150f" stroke-width="2" marker-end="url(#a)"/><text x="490" y="364" fill="#17150f" font-size="15" text-anchor="middle" font-weight="560">bit</text></svg></div></figure>
+<dl class="nums">
+<div><dt>Op-amp DC gain</dt><dd>75 dB</dd></div>
+<div><dt>Phase margin</dt><dd>85°</dd></div>
+<div><dt>Gain-bandwidth product</dt><dd>25 MHz</dd></div>
+<div><dt>Slew rate</dt><dd>40 V/µs</dd></div>
+<div><dt>CMRR</dt><dd>74 dB</dd></div>
+<div><dt>Track-and-hold settling error at 5 MHz sampling</dt><dd>0.7%</dd></div>
+</dl>
+<div class="two shot">
+<figure><img src="img/track-and-hold.png" width="746" height="560" loading="lazy" alt="Cadence schematic of the track-and-hold: four NMOS switches, a 2 pF sampling capacitor, a two-stage op-amp and a non-overlapping clock block"><figcaption>My Cadence schematic of the track-and-hold, with its test sources.</figcaption></figure>
+<div><h3>How the track-and-hold works</h3>
+<p>On φ1 the input charges a 2 pF capacitor. On φ2 the same capacitor flips around the op-amp and holds the value at the output.</p>
+<p>A third clock, φ1e, falls slightly before φ1. This bottom-plate sampling keeps the switches’ charge injection from depending on the input. The clocks come from a non-overlapping generator that I built from NAND gates, inverters and buffers.</p>
+<p><a href="https://www.hackster.io/surajsbm/track-and-hold-amplifier-for-an-8-bit-adc-c1131f">Read the track-and-hold write-up on Hackster</a></p></div>
+</div>
+</article>
+
+<article class="proj" id="tia">
+<header><div><h2>Transimpedance amplifier for an optical receiver</h2><p class="meta">University of Pennsylvania, Analog Integrated Circuits, 2022. With Akhil Gunda. Cadence Virtuoso.</p></div>
+<p>Four stages turn photodiode current into a differential voltage across a 600 Ω load, inside a 25 mW power budget. A common-source input with resistive feedback was chosen over common-gate for bandwidth, and PMOS current-source loads replaced resistors to cut noise.</p></header>
+
+<div class="two shot">
+<figure><img src="img/tia-schematic.png" width="816" height="612" loading="lazy" alt="Cadence schematic of the transimpedance amplifier: common-source input stage at lower left, differential pair in the center and common-source output stages on both sides"><figcaption>Cadence schematic. The input stage is at lower left, the differential pair in the center and the output stages at both sides.</figcaption></figure>
+<div><dl class="nums pair">
+<div><dt>Transimpedance gain</dt><dd>154.6 kΩ</dd></div>
+<div><dt>−3 dB bandwidth</dt><dd>156 MHz</dd></div>
+<div><dt>Input-referred current noise</dt><dd>18.65 nA</dd></div>
+<div><dt>Power</dt><dd>24.06 mW</dd></div>
+<div><dt>Differential output swing</dt><dd>2.24 V<span style="font-size:.6em"> p-p</span></dd></div>
+</dl>
+<p><a href="https://www.hackster.io/electronicwizards/wideband-trans-impedance-amplifier-design-optical-receiver-f9b369">Read the amplifier write-up on Hackster</a></p></div>
+</div>
+</article>
+</div></section>
+
+<section class="band blue" id="fabrication"><div class="in">
+<div class="two">
+<div><h2>I have built devices, not only drawn them</h2>
+<p>At Penn I fabricated a MEMS chip with 18 comb drives and 10 cantilevers, plus a graphene transistor, in a Class 100 cleanroom.</p>
+<p>Working through the process myself gave me a better feel for IC design and layout, because I have seen what happens to a drawn shape once it is etched and measured.</p></div>
+<figure><img src="img/comb-drive.svg" width="760" height="560" alt="Drawing of a comb drive from above: a central shuttle with fingers interleaved between two fixed combs"><figcaption>How a comb drive works: a voltage between the interleaved fingers pulls the center shuttle sideways, and thin beams at each end spring it back. Explanatory drawing, not to scale.</figcaption></figure>
+</div>
+<ul class="steps">
+<li><h3>Pattern</h3><p>Two levels of photolithography</p></li>
+<li><h3>Etch</h3><p>Deep reactive ion etching</p></li>
+<li><h3>Deposit</h3><p>Chemical vapor deposition</p></li>
+<li><h3>Measure</h3><p>White-light interferometry, optical microscopy and SEM</p></li>
+</ul>
+</div></section>
+
+<section class="band solar" id="solarmobil"><div class="in two">
+<figure><img src="img/solarmobil.jpg" width="1400" height="1100" loading="lazy" alt="Blue two-seat SolarMobil car in the workshop with four rows of solar panels across its front"></figure>
+<div><h2>SolarMobil: power electronics on the road</h2>
+<p>SolarMobil Manipal is a student team that designed, built and tested a solar electric car from scratch. I led its ten-person electrical team.</p>
+<p>We built the passive battery management system for the car’s lithium-ion pack. The car reached 86 km/h, with a range of 150 km on a full charge and solar power.</p></div>
+</div></section>
+
+<section class="band" id="experience"><div class="in">
+<h2>Experience</h2>
+<div class="job"><span>2026 to present</span><div><h3>Senior Design Engineer, Qorvo (now Skyworks Solutions)</h3><p>Lead analog controller design for RF switches, and design bias, sensing and pulse circuits for low-noise amplifiers.</p></div></div>
+<div class="job"><span>2024 to 2026</span><div><h3>RFIC Design Engineer, Qorvo</h3><p>Designed and verified analog blocks for antenna switches and low-noise amplifiers, prepared floorplans for layout, and compared simulation with measured parts.</p></div></div>
+<div class="job"><span>May to December 2023</span><div><h3>Analog Design Engineering Intern, Qorvo</h3><p>Designed an RF power detector and its control block. Ran corner and Monte Carlo simulations and led block-level design reviews.</p></div></div>
+<div class="job"><span>2021 to 2022</span><div><h3>Engineer, L&amp;T Technology Services, Bangalore</h3><p>Wrote 3GPP test cases in TTCN-3 and simulated 5G over-the-air scenarios on Anritsu test equipment. Received the company’s Stellar Award in 2021.</p></div></div>
+<div class="job"><span>January to July 2020</span><div><h3>R&amp;D Intern, L&amp;T Technology Services</h3><p>Built corner-case tests for radio failure and data loss on 5G base station models.</p></div></div>
+<div class="job"><span>May to July 2019</span><div><h3>R&amp;D Intern, Indian Institute of Technology Bombay</h3><p>Prototyped a belt that harvests body heat into electricity, and a solar-powered thermoelectric cooler for storing vaccines.</p></div></div>
+<div class="edu">
+<div><h3>University of Pennsylvania</h3><p>M.S. in Electrical Engineering, 2022 to 2024. GPA 3.7 of 4.0.</p><p>Analog ICs, mixed-signal design, MEMS and NEMS, nanofabrication, nanoscale science.</p></div>
+<div><h3>Manipal Institute of Technology</h3><p>B.Tech. in Electrical and Electronics Engineering, 2016 to 2020. GPA 8.45 of 10.</p><p>Minor specialization in energy management.</p></div>
+<div><h3>Tools</h3><p>Cadence Virtuoso, Keysight ADS, Ansys HFSS, Altium Designer, Spotfire, Python.</p><p>Anritsu MT8000-A and MD8475-B, Comprion CMW 500, UT3 Pro.</p></div>
+</div>
+</div></section>
+</main>
+
+<footer class="band" id="contact"><div class="in">
+<div><h2>Hiring for analog or mixed-signal design?</h2>
+<p>Write to <a href="mailto:surajmarthy@gmail.com">surajmarthy@gmail.com</a>. I’m also glad to talk with process and device teams.</p>
+<div class="go"><a href="mailto:surajmarthy@gmail.com">Email me</a><a href="https://www.linkedin.com/in/suraj-marthy/">LinkedIn</a><a href="https://www.hackster.io/surajsbm">Hackster</a><a href="https://github.com/SurajMarthy1001">GitHub</a></div></div>
+<img src="img/suraj-marthy.jpg" width="560" height="560" loading="lazy" alt="Suraj Marthy">
+<p class="note">The layout at the top of the page is an illustration, not a production design.</p>
+</div></footer>
+</body>
+</html>
