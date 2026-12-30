@@ -14,17 +14,11 @@
     loops.push(item);
     return item;
   };
-  const clip = $('clip');
-  new IntersectionObserver((e) => {
-    if (e.at(-1).isIntersecting) clip.dataset.seen = 1;
-    else { delete clip.dataset.seen; clip.pause(); }
-  }, { threshold: 0.3 }).observe(clip);
   let last = 0;
   const frame = (now) => {
     const dt = Math.min(now - last, 60);
     last = now;
     if (!still) for (const l of loops) if (l.seen && !l.stop) l.fn((l.t += dt), dt);
-    if (clip.dataset.seen && clip.paused === !still) still ? clip.pause() : clip.play().catch(() => { delete clip.dataset.seen; });
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
@@ -201,7 +195,8 @@
     mark: [3.6, 0.17, 0.55, 'Crosses like these line up one photolithography level with the next.'],
   });
   zoomer($('pack'), $('pack-text'), {
-    bms: [2.5, 0.35, 0.86, 'Each module carries its own battery management board. Thin yellow wires link one board to the next.'],
+    bms: [2.5, 0.35, 0.86, 'Each module has a slave board from the battery management system. Thin yellow wires link one board to the next, and a master unit runs them all.'],
+    links: [3, 0.33, 0.92, 'Copper strips, bolted together, join each module to the next in series.'],
     relay: [2.8, 0.55, 0.3, 'The main contactor switches the pack’s high-current path on and off.'],
     fuse: [2.8, 0.57, 0.72, 'A bolt-down fuse cuts the pack off if the current runs too high.'],
     cells: [2.2, 0.47, 0.58, 'Each module is 52 NCR18650B lithium-ion cells in parallel, held in plastic spacers.'],
